@@ -1,28 +1,340 @@
-/* degradado */
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-  background-color: #d8b4fe;
-  background-image: linear-gradient(to right, #d8b4fe, #93c5fd);
-  color: #241638;
+    margin: 0;
+    background-color: #0f0d17;
+    color: #f1f0f5;
+    font-family: Arial, sans-serif;
 }
 
-/* fondo morado oscuro */
+.descripcion {
+    color: #b8b3c9;
+    line-height: 1.8;
+}
+
+.subtitulo {
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
 .menu {
-  background-color: #2e1065;
+    background-color: #100d1c;
+    border-bottom: 1px solid #30263f;
 }
 
-/* capa blanca */
-.portada,
-.proyectos {
-  background-color: rgba(255, 255, 255, 0.22);
+.logo {
+    color: #c4b5fd;
 }
 
-/* pa q la foto no se deforme en el circulo. */
+.menu a {
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #a78bfa;
+}
+
+.portada {
+    background: radial-gradient(
+        circle at 75% 50%,
+        #302050,
+        #151020 55%,
+        #0f0d17
+    );
+    padding: 40px 0;
+    border-bottom: 1px solid #30263f;
+}
+
+.saludo {
+    color: #a78bfa;
+}
+
+.portada h1 span {
+    color: #a78bfa;
+}
+
+.portada h2 {
+    color: #ddd6fe;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #7c3aed;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.boton:hover {
+    background-color: #6d28d9;
+    transform: translateY(-3px);
+}
+
+.boton-secundario {
+    display: inline-block;
+    border: 1px solid #7656a5;
+    color: #ddd6fe;
+    padding: 12px 22px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.boton-secundario:hover {
+    background-color: #302047;
+}
+
+.perfil {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .foto-perfil {
-  object-fit: cover;
-  object-position: center 38%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 38%;
+    border: 4px solid #a78bfa;
+    box-shadow: 0 0 45px #7c3aed80;
+    z-index: 1;
 }
 
-/* color para los enlaces de contacto. */
-#contacto a {
-  color: #312e81;
+.orbita {
+    position: absolute;
+    width: 80%;
+    aspect-ratio: 1;
+    border: 1px dashed #7656a5;
+    border-radius: 50%;
+}
+
+.burbuja {
+    position: absolute;
+    background-color: #21192f;
+    border: 1px solid #7656a5;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px #00000060;
+    animation: flotar 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+.html {
+    top: 30px;
+    left: 10px;
+    color: #fb923c;
+    animation-delay: 0s;
+}
+
+.css {
+    top: 30px;
+    right: 15px;
+    color: #60a5fa;
+    animation-delay: 0.5s;
+}
+
+.javascript {
+    top: 150px;
+    right: 0;
+    color: #fde047;
+    animation-delay: 1s;
+}
+
+.python {
+    bottom: 35px;
+    left: 10px;
+    color: #93c5fd;
+    animation-delay: 1.5s;
+}
+
+.bootstrap {
+    bottom: 35px;
+    right: 10px;
+    color: #c084fc;
+    animation-delay: 2s;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.panel {
+    background-color: #191522;
+    border: 1px solid #352943;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.habilidad {
+    background-color: #2b203d;
+    color: #ddd6fe;
+    border: 1px solid #543c73;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.habilidad:hover {
+    background-color: #49316c;
+}
+
+.proyectos {
+    background-color: #110e1a;
+    border-top: 1px solid #30263f;
+    border-bottom: 1px solid #30263f;
+}
+
+.tarjeta {
+    background-color: #191522;
+    border: 1px solid #352943;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    border-color: #8b5cf6;
+    box-shadow: 0 10px 30px #7c3aed30;
+}
+
+.tarjeta .enlace {
+    margin-top: auto;
+}
+
+.icono-proyecto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    background-color: #302047;
+    color: #c4b5fd;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.tecnologia {
+    background-color: #2b203d;
+    color: #c4b5fd;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.enlace {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.enlace:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+#contacto input,
+#contacto textarea {
+    width: 100%;
+    background-color: #100d19;
+    border: 1px solid #493661;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#contacto input:focus,
+#contacto textarea:focus {
+    border-color: #a78bfa;
+}
+
+#contacto input::placeholder,
+#contacto textarea::placeholder {
+    color: #8e849f;
+}
+
+#contacto textarea {
+    resize: vertical;
+}
+
+.footer {
+    background-color: #100d19;
+    color: #a8a0b8;
+    border-top: 1px solid #30263f;
+}
+
+@media (max-width: 480px) {
+    .portada {
+        padding: 10px 0;
+    }
+
+    .perfil {
+        max-width: 290px;
+        height: 290px;
+    }
+
+    .foto-perfil {
+        width: 155px;
+        height: 155px;
+    }
+
+    .burbuja {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    .javascript {
+        top: 120px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .burbuja {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .tarjeta,
+    .boton {
+        transition: none;
+    }
+
+    .tarjeta:hover,
+    .boton:hover {
+        transform: none;
+    }
 }
